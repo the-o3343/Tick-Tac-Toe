@@ -1,28 +1,245 @@
+/* ── Reset & base ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-
-
-.first_text{
-    font-family: Arial, Helvetica, sans-serif;
-    font-size:36px;
-    background-color: rgb(52, 91, 78); 
-    padding: 20px;
-    text-align: 20px;
-    color: aqua;
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-
-.botton_line{
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: bold;
-    font-size: 24px;
-    margin: 55px;
-    margin: right 55px;
-    background-color: rgb(52, 91, 78);
-    color:aqua
-
+/* ── Home page ────────────────────────────────────────────────────────── */
+.home-body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
 }
 
-.how_to_play{
-    margin-left: 33px;
-    height: 45px;
+.home-container {
+    text-align: center;
+    padding: 40px 24px;
+    max-width: 640px;
+    width: 100%;
+}
+
+.home-title {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #7fffb2;
+    margin-bottom: 8px;
+}
+
+.home-subtitle {
+    font-size: 1.1rem;
+    color: #aed6f1;
+    margin-bottom: 32px;
+}
+
+.how-it-works {
+    background: rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 36px;
+    text-align: left;
+    line-height: 1.7;
+    color: #dfe6e9;
+}
+
+.how-it-works h2 {
+    color: #7fffb2;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+}
+
+.pick-level {
+    color: #aed6f1;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.level-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.level-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    padding: 24px 28px;
+    border-radius: 14px;
+    min-width: 150px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    font-weight: 600;
+    color: #fff;
+}
+
+.level-btn:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+
+.level-btn.easy   { background: linear-gradient(135deg, #11998e, #38ef7d); }
+.level-btn.medium { background: linear-gradient(135deg, #f7971e, #ffd200); }
+.level-btn.hard   { background: linear-gradient(135deg, #c0392b, #8e44ad); }
+
+.level-btn.medium { color: #1a1a1a; }
+
+.level-icon { font-size: 2.2rem; }
+.level-name { font-size: 1.3rem; }
+.level-desc { font-size: 0.82rem; opacity: 0.85; }
+
+.contact-line {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+/* ── Game page ────────────────────────────────────────────────────────── */
+.game-body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+}
+
+.game-container {
+    text-align: center;
+    padding: 32px 20px;
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+}
+
+.back-link {
+    display: inline-block;
+    color: #aed6f1;
+    text-decoration: none;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    opacity: 0.8;
+    transition: opacity 0.15s;
+}
+.back-link:hover { opacity: 1; }
+
+.game-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #7fffb2;
+    margin-bottom: 6px;
+}
+
+.level-badge {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+.level-badge.easy   { background: #38ef7d; color: #0f2027; }
+.level-badge.medium { background: #ffd200; color: #1a1a1a; }
+.level-badge.hard   { background: #c0392b; color: #fff; }
+
+/* Scoreboard */
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.score-box {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 10px 20px;
+    min-width: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.score-label { font-size: 0.75rem; color: #aed6f1; text-transform: uppercase; letter-spacing: 0.5px; }
+.score-value { font-size: 1.8rem; font-weight: 800; color: #7fffb2; }
+.score-box.draws .score-value { color: #ffd200; }
+
+/* Status bar */
+.status-bar {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #dfe6e9;
+    margin-bottom: 20px;
+    min-height: 28px;
+}
+
+/* Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 0 auto 24px;
+    max-width: 360px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    font-size: 2.8rem;
+    font-weight: 900;
+    cursor: pointer;
+    color: transparent;
+    transition: background 0.12s, transform 0.1s;
+}
+
+.cell:not(:disabled):hover {
+    background: rgba(255,255,255,0.14);
+    transform: scale(1.04);
+}
+
+.cell.x { color: #7fffb2; }
+.cell.o { color: #ff6b6b; }
+
+.cell.winner {
+    background: rgba(255, 214, 0, 0.22);
+    border-color: #ffd200;
+    animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to   { transform: scale(1.06); }
+}
+
+/* Restart button */
+.restart-btn {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    color: #0f2027;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(56, 239, 125, 0.35);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 420px) {
+    .home-title  { font-size: 2.2rem; }
+    .level-btn   { min-width: 120px; padding: 18px 16px; }
+    .board       { gap: 7px; }
+    .cell        { font-size: 2.2rem; }
 }

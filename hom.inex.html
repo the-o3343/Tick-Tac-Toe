@@ -1,32 +1,43 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title> HomePage </title> <!-- The title page of the website-->
-    
-    <link rel = "stylesheet" href="style_page.css">
-    
-    </head>
-            
-    <body style="background-color: rgba(62, 202, 12, 0.133);"> 
-    <h1> About the game </h1>
-    <hr> <!-- This is a Horizontal line-->
-    <pre class = "first_text"> <!--assigning classes as names-->
-        Unleash strategic fun! 
-        Our website offers an engaging Tic-Tac-Toe 
-        experience, perfect for two players to connect, 
-        compete, and create lasting memories.  
-    </pre>
+<html lang="en">
+<head>
+    <title>Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="style_page.css">
+</head>
+<body class="home-body">
 
-    <hr>
+    <div class="home-container">
+        <h1 class="home-title">Tic-Tac-Toe</h1>
+        <p class="home-subtitle">Challenge the AI — choose your level</p>
 
-    <pre class = "botton_line">
-If you have any questions please contact me 
-    </pre>
+        <div class="how-it-works">
+            <h2>How to Play</h2>
+            <p>You are <strong>X</strong>. The AI is <strong>O</strong>.<br>
+            Get three in a row — horizontally, vertically, or diagonally — to win.<br>
+            Click an empty square on your turn to place your mark.</p>
+        </div>
 
+        <h2 class="pick-level">Pick a Difficulty</h2>
+        <div class="level-buttons">
+            <a href="game_page.html?level=easy" class="level-btn easy">
+                <span class="level-icon">😊</span>
+                <span class="level-name">Easy</span>
+                <span class="level-desc">AI plays randomly</span>
+            </a>
+            <a href="game_page.html?level=medium" class="level-btn medium">
+                <span class="level-icon">🤔</span>
+                <span class="level-name">Medium</span>
+                <span class="level-desc">AI blocks & attacks</span>
+            </a>
+            <a href="game_page.html?level=hard" class="level-btn hard">
+                <span class="level-icon">🤖</span>
+                <span class="level-name">Hard</span>
+                <span class="level-desc">Unbeatable AI</span>
+            </a>
+        </div>
 
+        <p class="contact-line">Questions? Contact us anytime.</p>
+    </div>
 
-    <button style="font-size: 25px; margin: right 25px; background-color: rgba(21, 7, 33, 0.281); color: yellowgreen;"> Lets Go </button>
-    
-    </body>
+</body>
 </html>
-

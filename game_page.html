@@ -1,44 +1,214 @@
 <!DOCTYPE html>
-    <html>
-    <head>
-        <title> Tic-Tac-Toe</title>
-    </head>
-    </html>
+<html lang="en">
+<head>
+    <title>Tic-Tac-Toe — Play</title>
+    <link rel="stylesheet" href="style_page.css">
+</head>
+<body class="game-body">
 
-    <body style="background-color: green;">
+    <div class="game-container">
+        <a href="hom.inex.html" class="back-link">← Home</a>
 
-    <h1 style="color: yellow;"> The Game Begains Here</h1>
-    <link rel="stylesheet" href="game_page.html">
+        <h1 class="game-title">Tic-Tac-Toe</h1>
+        <div class="level-badge" id="levelBadge">Easy</div>
 
+        <div class="scoreboard">
+            <div class="score-box">
+                <span class="score-label">You (X)</span>
+                <span class="score-value" id="scorePlayer">0</span>
+            </div>
+            <div class="score-box draws">
+                <span class="score-label">Draws</span>
+                <span class="score-value" id="scoreDraws">0</span>
+            </div>
+            <div class="score-box">
+                <span class="score-label">AI (O)</span>
+                <span class="score-value" id="scoreAI">0</span>
+            </div>
+        </div>
 
-    <pre class="how_to_play">
-Tic-Tac-Toe is a simple two-player game 
-where one player is “X” and the other is 
-“O”. Players take turns marking a square 
-on a 3×3 grid, and the first to get three 
-of their marks in a row—horizontally, vertically,
-or diagonally—wins the game. If all squares are filled 
-and no one has three in a row, the game ends in a draw.
-Just click an empty square to make your move!
-    </pre>
+        <div class="status-bar" id="statusBar">Your turn (X)</div>
 
-    </body>
-    <div style="text-align: center;">
-    <button style="font-size: 75px; background-color: rgb(66, 103, 80); color: yellow;">  1 </button>
-    <button style="font-size: 75px; background-color: rgb(66, 103, 80); color: yellow;">  2 </button>
-    <button style="font-size: 75px; background-color: rgb(66, 103, 80); color: yellow;">  3 </button>
-    </div> 
-    <br>
-    <div style="text-align: center;">
-    <button style="font-size: 75px; background-color: rgb(66, 103, 80); color: yellow;">  4 </button>
-    <button style="font-size: 75px; background-color: rgb(66, 103, 80); color: yellow;">  5 </button>
-    <button style="font-size: 75px; background-color: rgb(66, 103, 80); color: yellow;">  6 </button>
+        <div class="board" id="board">
+            <button class="cell" data-index="0"></button>
+            <button class="cell" data-index="1"></button>
+            <button class="cell" data-index="2"></button>
+            <button class="cell" data-index="3"></button>
+            <button class="cell" data-index="4"></button>
+            <button class="cell" data-index="5"></button>
+            <button class="cell" data-index="6"></button>
+            <button class="cell" data-index="7"></button>
+            <button class="cell" data-index="8"></button>
+        </div>
+
+        <button class="restart-btn" id="restartBtn">Restart</button>
     </div>
-    <br>
-    <div style="text-align: center;"> 
-    <button style="font-size: 75px; background-color: rgb(66, 103, 80); color: yellow;">  7 </button>
-    <button style="font-size: 75px; background-color: rgb(66, 103, 80); color: yellow;">  8 </button>
-    <button style="font-size: 75px; background-color: rgb(66, 103, 80); color: yellow;">  9 </button>
-    </div>
-  
+
+    <script>
+        // ── State ──────────────────────────────────────────────────────────────
+        const params = new URLSearchParams(window.location.search);
+        const level  = params.get('level') || 'easy';
+
+        const WINS = [
+            [0,1,2],[3,4,5],[6,7,8],   // rows
+            [0,3,6],[1,4,7],[2,5,8],   // cols
+            [0,4,8],[2,4,6]            // diagonals
+        ];
+
+        let board      = Array(9).fill(null);
+        let gameOver   = false;
+        let scores     = { player: 0, ai: 0, draws: 0 };
+
+        // ── DOM refs ───────────────────────────────────────────────────────────
+        const cells      = document.querySelectorAll('.cell');
+        const statusBar  = document.getElementById('statusBar');
+        const levelBadge = document.getElementById('levelBadge');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // ── Init ───────────────────────────────────────────────────────────────
+        levelBadge.textContent = level.charAt(0).toUpperCase() + level.slice(1);
+        levelBadge.className   = 'level-badge ' + level;
+
+        cells.forEach(cell => cell.addEventListener('click', onCellClick));
+        restartBtn.addEventListener('click', restartGame);
+
+        // ── Game logic ─────────────────────────────────────────────────────────
+        function onCellClick(e) {
+            const idx = parseInt(e.target.dataset.index);
+            if (gameOver || board[idx]) return;
+
+            placeMove(idx, 'X');
+
+            if (!gameOver) {
+                statusBar.textContent = 'AI is thinking…';
+                setTimeout(aiMove, 300);
+            }
+        }
+
+        function placeMove(idx, player) {
+            board[idx] = player;
+            const cell = cells[idx];
+            cell.textContent = player;
+            cell.classList.add(player === 'X' ? 'x' : 'o');
+            cell.disabled = true;
+
+            const winner = checkWinner(board);
+            if (winner) {
+                endGame(winner);
+            } else if (board.every(Boolean)) {
+                endGame(null);
+            } else if (player === 'X') {
+                statusBar.textContent = "AI's turn (O)";
+            } else {
+                statusBar.textContent = 'Your turn (X)';
+            }
+        }
+
+        function aiMove() {
+            if (gameOver) return;
+            let idx;
+            if      (level === 'easy')   idx = aiEasy();
+            else if (level === 'medium') idx = aiMedium();
+            else                         idx = aiBest(board, 'O').index;
+            placeMove(idx, 'O');
+        }
+
+        // Easy: random empty cell
+        function aiEasy() {
+            const empty = board.map((v,i) => v ? null : i).filter(i => i !== null);
+            return empty[Math.floor(Math.random() * empty.length)];
+        }
+
+        // Medium: win if possible, block if needed, else random
+        function aiMedium() {
+            const win = findWinningMove('O');
+            if (win !== -1) return win;
+            const block = findWinningMove('X');
+            if (block !== -1) return block;
+            return aiEasy();
+        }
+
+        function findWinningMove(player) {
+            for (let i = 0; i < 9; i++) {
+                if (!board[i]) {
+                    board[i] = player;
+                    const won = checkWinner(board);
+                    board[i] = null;
+                    if (won === player) return i;
+                }
+            }
+            return -1;
+        }
+
+        // Hard: minimax (unbeatable)
+        function aiBest(b, player) {
+            const winner = checkWinner(b);
+            if (winner === 'O') return { score:  10 };
+            if (winner === 'X') return { score: -10 };
+            const empty = b.map((v,i) => v ? null : i).filter(i => i !== null);
+            if (empty.length === 0) return { score: 0 };
+
+            const moves = [];
+            for (const idx of empty) {
+                b[idx] = player;
+                const result = aiBest(b, player === 'O' ? 'X' : 'O');
+                moves.push({ index: idx, score: result.score });
+                b[idx] = null;
+            }
+
+            return player === 'O'
+                ? moves.reduce((a,b) => b.score > a.score ? b : a)
+                : moves.reduce((a,b) => b.score < a.score ? b : a);
+        }
+
+        function checkWinner(b) {
+            for (const [a,c,d] of WINS) {
+                if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+            }
+            return null;
+        }
+
+        function endGame(winner) {
+            gameOver = true;
+            if (winner === 'X') {
+                statusBar.textContent = '🎉 You win!';
+                scores.player++;
+                highlightWin('X');
+            } else if (winner === 'O') {
+                statusBar.textContent = '🤖 AI wins!';
+                scores.ai++;
+                highlightWin('O');
+            } else {
+                statusBar.textContent = "It's a draw!";
+                scores.draws++;
+            }
+            updateScoreboard();
+        }
+
+        function highlightWin(player) {
+            for (const [a,b,c] of WINS) {
+                if (board[a] === player && board[b] === player && board[c] === player) {
+                    [a,b,c].forEach(i => cells[i].classList.add('winner'));
+                }
+            }
+        }
+
+        function updateScoreboard() {
+            document.getElementById('scorePlayer').textContent = scores.player;
+            document.getElementById('scoreAI').textContent     = scores.ai;
+            document.getElementById('scoreDraws').textContent  = scores.draws;
+        }
+
+        function restartGame() {
+            board    = Array(9).fill(null);
+            gameOver = false;
+            statusBar.textContent = 'Your turn (X)';
+            cells.forEach(cell => {
+                cell.textContent = '';
+                cell.className   = 'cell';
+                cell.disabled    = false;
+            });
+        }
+    </script>
+</body>
 </html>
