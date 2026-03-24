@@ -236,6 +236,62 @@ body {
     box-shadow: 0 6px 18px rgba(56, 239, 125, 0.35);
 }
 
+/* ── Background effect overlays ──────────────────────────────────────── */
+#confettiCanvas {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+#bgOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 998;
+}
+
+#bgOverlay.lose-flash {
+    background: rgba(192, 57, 43, 0.45);
+    animation: loseFlash 0.9s ease-out forwards;
+}
+
+#bgOverlay.draw-flash {
+    background: rgba(150, 150, 150, 0.3);
+    animation: drawFlash 0.7s ease-out forwards;
+}
+
+@keyframes loseFlash {
+    0%   { opacity: 1; }
+    60%  { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+@keyframes drawFlash {
+    0%   { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Shake animation applied to the game container on loss */
+@keyframes shake {
+    0%   { transform: translateX(0); }
+    15%  { transform: translateX(-10px); }
+    30%  { transform: translateX(10px); }
+    45%  { transform: translateX(-8px); }
+    60%  { transform: translateX(8px); }
+    75%  { transform: translateX(-4px); }
+    90%  { transform: translateX(4px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.55s ease-in-out;
+}
+
 /* ── Responsive ───────────────────────────────────────────────────────── */
 @media (max-width: 420px) {
     .home-title  { font-size: 2.2rem; }

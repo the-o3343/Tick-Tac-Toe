@@ -6,7 +6,11 @@
 </head>
 <body class="game-body">
 
-    <div class="game-container">
+    <!-- Background effect overlays -->
+    <canvas id="confettiCanvas"></canvas>
+    <div id="bgOverlay"></div>
+
+    <div class="game-container" id="gameContainer">
         <a href="hom.inex.html" class="back-link">← Home</a>
 
         <h1 class="game-title">Tic-Tac-Toe</h1>
@@ -174,13 +178,16 @@
                 statusBar.textContent = '🎉 You win!';
                 scores.player++;
                 highlightWin('X');
+                launchConfetti();
             } else if (winner === 'O') {
                 statusBar.textContent = '🤖 AI wins!';
                 scores.ai++;
                 highlightWin('O');
+                flashLose();
             } else {
                 statusBar.textContent = "It's a draw!";
                 scores.draws++;
+                flashDraw();
             }
             updateScoreboard();
         }
@@ -208,6 +215,86 @@
                 cell.className   = 'cell';
                 cell.disabled    = false;
             });
+            stopConfetti();
+            clearOverlay();
+            document.getElementById('gameContainer').classList.remove('shake');
+        }
+
+        // ── Background effects ─────────────────────────────────────────────────
+        const canvas  = document.getElementById('confettiCanvas');
+        const ctx     = canvas.getContext('2d');
+        const overlay = document.getElementById('bgOverlay');
+        let   confettiParticles = [];
+        let   animFrame = null;
+
+        function resizeCanvas() {
+            canvas.width  = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const COLORS = ['#7fffb2','#ffd200','#ff6b6b','#aed6f1','#f9ca24','#ff9ff3','#54a0ff'];
+
+        function launchConfetti() {
+            confettiParticles = Array.from({ length: 140 }, () => ({
+                x:    Math.random() * canvas.width,
+                y:    Math.random() * -canvas.height,
+                w:    6 + Math.random() * 8,
+                h:    10 + Math.random() * 10,
+                color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                speed: 2.5 + Math.random() * 3.5,
+                drift: (Math.random() - 0.5) * 1.5,
+                rot:   Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.15
+            }));
+            canvas.style.display = 'block';
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiParticles.forEach(p => {
+                p.y   += p.speed;
+                p.x   += p.drift;
+                p.rot += p.rotSpeed;
+                ctx.save();
+                ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            });
+            confettiParticles = confettiParticles.filter(p => p.y < canvas.height + 20);
+            if (confettiParticles.length > 0) {
+                animFrame = requestAnimationFrame(animateConfetti);
+            } else {
+                stopConfetti();
+            }
+        }
+
+        function stopConfetti() {
+            if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.style.display = 'none';
+        }
+
+        function flashLose() {
+            overlay.className = 'lose-flash';
+            overlay.style.display = 'block';
+            document.getElementById('gameContainer').classList.add('shake');
+            setTimeout(clearOverlay, 900);
+        }
+
+        function flashDraw() {
+            overlay.className = 'draw-flash';
+            overlay.style.display = 'block';
+            setTimeout(clearOverlay, 700);
+        }
+
+        function clearOverlay() {
+            overlay.style.display = 'none';
+            overlay.className = '';
         }
     </script>
 </body>
